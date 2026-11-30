@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Panel del Conductor</h1>
+<h2>Rutas asignadas</h2>
+{% for r in rutas %}
+<div class="card">
+<b>Pedido {{ r.codigo }}</b> — {{ r.direccion }} ({{ r.tipo_carga }})<br>
+Estado: {{ r.estado_pedido }}
+<form method="post" action="{{ url_for('actualizar', pedido_id=r.pedido_id) }}">
+<select name="estado">
+<option value="en_ruta">En ruta</option>
+<option value="entregado">Entregado</option>
+<option value="incidencia">Incidencia</option>
+</select>
+<label><input type="checkbox" name="offline"> Simular sin señal</label>
+<button>Actualizar</button>
+</form>
+<form method="post" action="{{ url_for('incidencia', pedido_id=r.pedido_id) }}">
+<select name="tipo"><option>retraso</option><option>avería</option><option>cliente ausente</option></select>
+<input name="descripcion" placeholder="Descripción" required>
+<button>Registrar incidencia</button>
+</form>
+</div>
+{% endfor %}
+<h2>Eventos pendientes (offline)</h2>
+<p>{{ pendientes|length }} eventos pendientes</p>
+<a href="{{ url_for('sincronizar') }}"><button>Sincronizar ahora</button></a>
+{% endblock %}

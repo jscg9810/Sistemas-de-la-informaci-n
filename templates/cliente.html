@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Consulta tu pedido</h1>
+<form method="post" action="{{ url_for('buscar') }}">
+<input name="codigo" placeholder="Ej: ECO-20261129120000" required>
+<button>Consultar</button>
+</form>
+{% if pedido %}
+{% if pedido.codigo %}
+<h2>Pedido {{ pedido.codigo }}</h2>
+<p>Estado: <b>{{ pedido.estado }}</b></p>
+<p>Dirección: {{ pedido.direccion }}</p>
+<p>Tipo de carga: {{ pedido.tipo_carga }}</p>
+{% if pedido.estado_entrega %}<p>Entrega: {{ pedido.estado_entrega }} — {{ pedido.fecha_real or 'pendiente' }}</p>{% endif %}
+{% else %}
+<p>No se encontró un pedido con ese número.</p>
+{% endif %}
+{% endif %}
+{% endblock %}

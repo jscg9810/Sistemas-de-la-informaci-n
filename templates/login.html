@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Iniciar sesión</h1>
+<form method="post">
+<input type="email" name="email" placeholder="Correo" required>
+<input type="password" name="password" placeholder="Contraseña" required>
+<button>Ingresar</button>
+</form>
+<p>Usuarios de prueba: coord@ecoruta.com / gerente@ecoruta.com / conductor@ecoruta.com / cliente@ecoruta.com / mercancia@ecoruta.com — contraseña: 1234</p>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Panel de Despacho</h1>
+<h2>Nuevo pedido</h2>
+<form method="post" action="{{ url_for('nuevo_pedido') }}">
+<select name="cliente_id">{% for c in [] %}{% endfor %}</select>
+<input type="hidden" name="cliente_id" value="1">
+<input name="direccion" placeholder="Dirección" required>
+<input name="tipo_carga" placeholder="Tipo de carga" required>
+<label><input type="checkbox" name="requiere_temperatura"> Requiere temperatura controlada</label>
+<button>Crear pedido</button>
+</form>
+<h2>Pedidos</h2>
+<table border="1">
+<tr><th>Código</th><th>Cliente</th><th>Dirección</th><th>Estado</th><th>Asignar</th></tr>
+{% for p in pedidos %}
+<tr><td>{{ p.codigo }}</td><td>{{ p.cliente }}</td><td>{{ p.direccion }}</td><td>{{ p.estado }}</td>
+<td><form method="post" action="{{ url_for('asignar', pedido_id=p.id) }}">
+<select name="vehiculo_id">{% for v in vehiculos %}<option value="{{ v.id }}">{{ v.placa }} ({{ v.tipo }})</option>{% endfor %}</select>
+<select name="conductor_id">{% for c in conductores %}<option value="{{ c.id }}">{{ c.nombre }}</option>{% endfor %}</select>
+<input type="datetime-local" name="fecha_comprometida" required>
+<button>Asignar</button></form></td></tr>
+{% endfor %}
+</table>
+<h2>Rutas asignadas</h2>
+<table border="1">
+<tr><th>Pedido</th><th>Vehículo</th><th>Conductor</th><th>Estado</th></tr>
+{% for r in rutas %}<tr><td>{{ r.codigo }}</td><td>{{ r.placa }}</td><td>{{ r.conductor }}</td><td>{{ r.estado }}</td></tr>{% endfor %}
+</table>
+{% endblock %}

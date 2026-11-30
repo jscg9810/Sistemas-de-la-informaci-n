@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Alertas de Temperatura</h1>
+<form method="post" action="{{ url_for('simular_alerta') }}">
+<select name="vehiculo_id">
+<option value="3">GHI-789 (especializado)</option>
+<option value="4">JKL-012 (especializado)</option>
+</select>
+<button>Simular alerta</button>
+</form>
+<table border="1">
+<tr><th>Vehículo</th><th>Valor</th><th>Rango</th><th>Fecha</th><th>Estado</th><th>Acción</th></tr>
+{% for a in alertas %}
+<tr><td>{{ a.placa }}</td><td>{{ a.valor }}°C</td><td>{{ a.rango_min }}-{{ a.rango_max }}°C</td>
+<td>{{ a.timestamp[:19] }}</td><td>{{ 'Atendida' if a.atendida else 'Pendiente' }}</td>
+<td>{% if not a.atendida %}<a href="{{ url_for('atender', alerta_id=a.id) }}"><button>Atender</button></a>{% endif %}</td></tr>
+{% endfor %}
+</table>
+{% endblock %}
